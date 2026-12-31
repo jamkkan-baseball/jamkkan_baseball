@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>잠깐야구 — 출퇴근길 잠깐 보는 KBO 브리핑</title>
+<meta name="description" content="잠깐야구는 KBO 공식 기록만 교차 확인해 10개 구단을 같은 기준으로 줄 세우는 야구 데이터 브리핑 채널입니다. 비시즌 성적표부터 개막 후 출근길 리뷰·퇴근길 프리뷰까지.">
+<meta name="theme-color" content="#0b1324">
+<meta property="og:type" content="website">
+<meta property="og:title" content="잠깐야구 — 출퇴근길 잠깐 보는 KBO 브리핑">
+<meta property="og:description" content="KBO 공식 기록만 교차 확인해 10개 구단을 같은 기준으로 줄 세우는 야구 데이터 브리핑.">
+<meta property="og:image" content="assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="assets/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+/* =========================================================
+   잠깐야구 소개 페이지 — 단일 파일 스타일시트
+   팔레트: 나이트게임 네이비 · 크림 타이포 · 골드/에메랄드 포인트
+   ========================================================= */
+:root{
+  --navy-950:#070c18;
+  --navy-900:#0b1324;
+  --navy-850:#0e182c;
+  --navy-800:#111d35;
+  --navy-700:#17263f;
+  --line:rgba(245,241,230,.09);
+  --line-strong:rgba(245,241,230,.18);
+  --cream:#f5f1e6;
+  --muted:#a7b3c9;
+  --muted-2:#7d8aa3;
+  --gold:#f6c445;
+  --gold-deep:#e0a91c;
+  --emerald:#3ddc97;
+  --red:#e8536b;
+  --font-sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular","DejaVu Sans Mono",Menlo,Consolas,"Noto Sans Mono CJK KR",monospace;
+  --header-h:68px;
+  --radius-lg:24px;
+  --radius-md:18px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  background:var(--navy-900);
+  color:var(--cream);
+  line-height:1.6;
+  letter-spacing:-0.01em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(60% 50% at 82% 6%, rgba(61,220,151,.07), transparent 70%),
+    radial-gradient(55% 45% at 8% 28%, rgba(246,196,69,.06), transparent 70%);
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p,dl,dd,dt,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+::selection{background:rgba(246,196,69,.35);color:#fff}
+
+.container{width:min(1200px,100% - 48px);margin-inline:auto;position:relative;z-index:1}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+.skip-link{
+  position:absolute;left:16px;top:-60px;z-index:200;
+  background:var(--gold);color:#161000;font-weight:800;padding:.7rem 1.1rem;border-radius:12px;
+  transition:top .2s;
+}
+.skip-link:focus{top:12px}
+
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  font-weight:800;font-size:.95rem;line-height:1;
+  padding:.95rem 1.4rem;border-radius:999px;border:1px solid transparent;
+  cursor:pointer;white-space:nowrap;
+  transition:transform .2s ease,box-shadow .25s ease,border-color .2s ease,background .2s ease,color .2s ease;
+}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-gold{
+  background:linear-gradient(180deg,#ffd866 0%,#f3ba25 100%);
+  color:#1b1404;
+  box-shadow:0 14px 34px -14px rgba(246,196,69,.65),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(246,196,69,.8),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-ghost{
+  background:rgba(245,241,230,.03);
+  border-color:var(--line-strong);
+  color:var(--cream);
+}
+.btn-ghost:hover{border-color:rgba(246,196,69,.55);background:rgba(246,196,69,.08);transform:translateY(-2px)}
+.btn-sm{padding:.68rem 1.05rem;font-size:.85rem}
+
+.pill{
+  display:inline-flex;align-items:center;
+  font-size:.66rem;font-weight:800;letter-spacing:.02em;
+  padding:.24rem .5rem;border-radius:999px;
+  background:rgba(16,12,2,.14);border:1px solid rgba(16,12,2,.18);
+}
+.btn-ghost .pill,.btn-dark .pill{background:rgba(246,196,69,.14);border-color:rgba(246,196,69,.3);color:var(--gold)}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  height:var(--header-h);
+  background:rgba(11,19,36,.62);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid transparent;
+  transition:background .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.site-header.is-scrolled{
+  background:rgba(9,15,29,.86);
+  border-bottom-color:var(--line);
+  box-shadow:0 12px 40px -24px rgba(0,0,0,.9);
+}
+.header-inner{height:100%;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(246,196,69,.6),0 6px 16px -6px rgba(0,0,0,.8)}
+.brand-name{font-size:1.14rem;font-weight:850;letter-spacing:-0.03em}
+.brand-sub{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.2em;color:var(--gold);padding-left:11px;margin-left:2px;border-left:1px solid var(--line-strong);line-height:1.25}
+
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{
+  position:relative;
+  font-size:.9rem;font-weight:600;color:var(--muted);
+  padding:.55rem .85rem;border-radius:999px;
+  transition:color .2s,background .2s;
+}
+.nav a:hover{color:var(--cream);background:rgba(245,241,230,.05)}
+.nav a.is-active{color:var(--gold)}
+.nav a.is-active::after{
+  content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;border-radius:50%;
+  background:var(--gold);transform:translateX(-50%);
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;isolation:isolate;
+  display:flex;flex-direction:column;
+  min-height:calc(100vh - var(--header-h));
+  min-height:calc(100svh - var(--header-h));
+  overflow:hidden;
+  background:var(--navy-900);
+}
+.hero-art{
+  position:absolute;inset:0;z-index:-2;
+  background:var(--navy-900) url("assets/banner.webp") center center / cover no-repeat;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(9,15,29,.02) 0%,rgba(9,15,29,.04) 33%,rgba(9,15,29,.22) 40%,rgba(9,15,29,.74) 45%,rgba(9,15,29,.86) 52%,rgba(9,15,29,.88) 100%),
+    linear-gradient(180deg,rgba(9,15,29,.45) 0%,rgba(9,15,29,0) 22%,rgba(9,15,29,0) 76%,rgba(11,19,36,.96) 100%);
+}
+.hero-inner{flex:1;display:flex;align-items:center;padding:72px 0 64px}
+.hero-copy{width:min(620px,100%);margin-left:auto;display:flex;flex-direction:column;gap:22px}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;
+  color:var(--gold);text-transform:uppercase;
+}
+.eyebrow .live-dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(61,220,151,.16);animation:pulse 2.2s ease-in-out infinite}
+.eyebrow .sep{color:var(--muted-2)}
+
+.hero-brand{display:flex;align-items:center;gap:14px}
+.hero-brand img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px rgba(246,196,69,.65),0 0 0 7px rgba(246,196,69,.08),0 14px 30px -12px rgba(0,0,0,.9)}
+.hero-brand strong{display:block;font-size:1.08rem;font-weight:850;letter-spacing:-0.02em;line-height:1.25}
+.hero-brand span{display:block;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.24em;color:var(--muted);margin-top:3px}
+
+.hero h1{
+  font-size:clamp(2.6rem,4.7vw,4.1rem);
+  line-height:1.08;letter-spacing:-0.045em;font-weight:850;
+  text-wrap:balance;
+  text-shadow:0 12px 40px rgba(0,0,0,.45);
+}
+.hero h1 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
+.hero h1 em::after{
+  content:"";position:absolute;left:2px;right:2px;bottom:.05em;height:.09em;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold),rgba(246,196,69,0));opacity:.7;
+}
+.hero-lead{
+  font-size:clamp(.98rem,1.15vw,1.08rem);line-height:1.8;color:#c3cddf;max-width:520px;
+}
+.hero-lead strong{color:var(--cream);font-weight:700}
+
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:0;margin-top:14px;
+  border-top:1px solid var(--line);padding-top:22px;
+}
+.hero-stats > div{padding:0 28px;border-left:1px solid var(--line)}
+.hero-stats > div:first-child{padding-left:0;border-left:0}
+.hero-stats dt{font-size:.74rem;color:var(--muted-2);letter-spacing:.02em;margin-bottom:4px}
+.hero-stats dd{font-family:var(--font-mono);font-size:1.5rem;font-weight:700;color:var(--cream);line-height:1.2;letter-spacing:-0.02em}
+.hero-stats dd small{font-size:.78rem;font-weight:600;color:var(--muted);margin-left:5px;letter-spacing:0;font-family:var(--font-sans)}
+.hero-stats dd.gold{color:var(--gold)}
+.hero-stats dd.emerald{color:var(--emerald)}
+
+/* ---------- Ticker ---------- */
+.ticker{
+  position:relative;z-index:2;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:rgba(7,12,24,.82);
+  overflow:hidden;
+}
+.ticker::before,.ticker::after{
+  content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none;
+}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--navy-950),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--navy-950),transparent)}
+.ticker-track{display:flex;width:max-content;animation:ticker 38s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-group{display:flex;align-items:center;flex:none;padding-left:2rem}
+.ticker-group span{
+  display:inline-flex;align-items:center;gap:1.1rem;
+  padding:0 2rem 0 0;
+  font-size:.82rem;font-weight:600;letter-spacing:.01em;color:#cbd5e6;white-space:nowrap;
+}
+.ticker-group span::before{
+  content:"";width:5px;height:5px;border-radius:1px;transform:rotate(45deg);
+  background:var(--gold);flex:none;
+}
+.ticker-group span:nth-child(even)::before{background:var(--emerald)}
+.ticker-group span em{font-style:normal;color:var(--gold);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;margin-right:.1rem}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+.section{padding:clamp(72px,9vw,118px) 0;position:relative}
+.section-alt{background:linear-gradient(180deg,rgba(14,24,44,.0),rgba(14,24,44,.65) 14%,rgba(14,24,44,.65) 86%,rgba(14,24,44,0));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:48px;max-width:720px}
+.sec-eyebrow{
+  display:inline-flex;align-items:center;gap:.8rem;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;
+}
+.sec-eyebrow .no{color:var(--muted-2)}
+.sec-eyebrow::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sec-head h2{font-size:clamp(1.9rem,3.3vw,2.9rem);line-height:1.2;letter-spacing:-0.04em;font-weight:850;text-wrap:balance}
+.sec-head p{color:var(--muted);font-size:1rem;line-height:1.8;max-width:620px}
+.sec-head p strong{color:var(--cream);font-weight:700}
+
+/* reveal animation */
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].is-in{opacity:1;transform:none}
+[data-reveal][data-delay="1"]{transition-delay:.08s}
+[data-reveal][data-delay="2"]{transition-delay:.16s}
+[data-reveal][data-delay="3"]{transition-delay:.24s}
+[data-reveal][data-delay="4"]{transition-delay:.32s}
+[data-reveal][data-delay="5"]{transition-delay:.4s}
+
+/* ---------- About + Flip card ---------- */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,5vw,80px);align-items:center}
+.about-copy{display:flex;flex-direction:column;gap:22px}
+.about-copy p{color:var(--muted);font-size:1.02rem;line-height:1.85}
+.about-copy p strong{color:var(--cream);font-weight:700}
+.about-facts{display:grid;gap:0;margin-top:8px;border-top:1px solid var(--line)}
+.about-facts li{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.about-facts .fact-k{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.12em;color:var(--gold);flex:none;width:74px}
+.about-facts .fact-v{font-size:.98rem;color:var(--cream);font-weight:600}
+.about-facts .fact-v small{display:block;font-weight:500;color:var(--muted-2);font-size:.84rem;margin-top:2px}
+
+.flip-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;perspective:1800px}
+.flip-btn{
+  all:unset;display:block;cursor:pointer;
+  width:min(400px,100%);aspect-ratio:5/7;
+  border-radius:26px;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.flip-btn:hover{transform:translateY(-6px)}
+.flip-btn:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:26px}
+.flip-inner{
+  display:block;position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.2,.75,.2,1);
+  will-change:transform;
+}
+.flip-btn.is-flipped .flip-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;border-radius:26px;overflow:hidden;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  display:flex;flex-direction:column;
+  border:1px solid rgba(246,196,69,.42);
+  box-shadow:0 40px 80px -36px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset;
+}
+.face::before{
+  content:"";position:absolute;inset:12px;border:1px solid rgba(246,196,69,.16);border-radius:16px;pointer-events:none;
+}
+.face-front{
+  background:
+    radial-gradient(120% 70% at 50% -10%,rgba(246,196,69,.22),transparent 60%),
+    radial-gradient(90% 60% at 50% 115%,rgba(61,220,151,.14),transparent 60%),
+    linear-gradient(165deg,#182a49 0%,#0f1c34 52%,#0a1324 100%);
+  padding:28px 28px 24px;
+}
+.face-front::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(115deg,rgba(245,241,230,.035) 0 1px,transparent 1px 92px);
+}
+.card-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.18em;color:var(--gold);position:relative;z-index:1}
+.card-top .dim{color:var(--muted-2)}
+.card-logo{margin:26px auto 16px;position:relative;z-index:1;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 35%,rgba(246,196,69,.22),transparent 65%);
+  box-shadow:0 0 0 2px rgba(246,196,69,.55),0 0 0 10px rgba(246,196,69,.07),0 26px 50px -20px rgba(0,0,0,.9);
+}
+.card-logo img{width:132px;height:132px;border-radius:50%}
+.card-name{display:block;text-align:center;font-size:2.1rem;font-weight:850;letter-spacing:-0.04em;line-height:1.1;position:relative;z-index:1}
+.card-tagline{display:block;text-align:center;font-size:.9rem;color:var(--muted);margin-top:6px;position:relative;z-index:1;letter-spacing:-0.01em}
+.card-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px;position:relative;z-index:1}
+.card-chips span{font-size:.74rem;font-weight:600;padding:.38rem .7rem;border-radius:999px;border:1px solid var(--line-strong);color:#d5deec;background:rgba(7,12,24,.4)}
+.card-chips span:first-child{border-color:rgba(246,196,69,.4);color:var(--gold)}
+.card-stats{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:18px;position:relative;z-index:1}
+.card-stats > span{flex:1;text-align:center;padding:10px 4px;border-radius:12px;background:rgba(7,12,24,.42);border:1px solid var(--line)}
+.card-stats b{display:block;font-family:var(--font-mono);font-size:1.18rem;font-weight:700;color:var(--cream);line-height:1.2}
+.card-stats b.gold{color:var(--gold)}
+.card-stats b.emerald{color:var(--emerald)}
+.card-stats i{display:block;font-style:normal;font-size:.68rem;color:var(--muted-2);margin-top:3px}
+.card-hint{
+  margin-top:16px;padding-top:16px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:.78rem;color:var(--muted-2);position:relative;z-index:1;
+}
+.card-hint svg{width:15px;height:15px;color:var(--gold);flex:none}
+
+.face-back{
+  transform:rotateY(180deg);
+  background:
+    radial-gradient(110% 70% at 100% 0%,rgba(61,220,151,.18),transparent 60%),
+    linear-gradient(165deg,#132b3a 0%,#0d1e2e 50%,#0a1424 100%);
+  padding:28px 28px 24px;
+  border-color:rgba(61,220,151,.4);
+}
+.face-back::before{border-color:rgba(61,220,151,.16)}
+.back-head{display:flex;flex-direction:column;gap:4px;position:relative;z-index:1}
+.back-head span{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.18em;color:var(--emerald)}
+.back-head strong{font-size:1.55rem;font-weight:850;letter-spacing:-0.03em}
+.back-list{display:flex;flex-direction:column;gap:0;margin-top:14px;position:relative;z-index:1;flex:1}
+.back-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(245,241,230,.08)}
+.back-item:last-child{border-bottom:0}
+.back-item .n{font-family:var(--font-mono);font-size:.72rem;color:var(--emerald);padding-top:3px;flex:none}
+.back-item .txt{display:block;flex:1;min-width:0}
+.back-item strong{display:block;font-size:.95rem;font-weight:750;line-height:1.45;letter-spacing:-0.015em}
+.back-item small{display:block;font-size:.78rem;color:var(--muted);line-height:1.55;margin-top:3px}
+.flip-note{font-size:.8rem;color:var(--muted-2);display:flex;align-items:center;gap:8px}
+.flip-note kbd{font-family:var(--font-mono);font-size:.7rem;padding:.15rem .42rem;border:1px solid var(--line-strong);border-radius:6px;color:var(--muted)}
+
+/* ---------- Series ---------- */
+.series-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.series-card{
+  position:relative;display:flex;flex-direction:column;gap:12px;
+  padding:28px 26px 24px;border-radius:var(--radius-md);
+  background:linear-gradient(180deg,rgba(23,38,63,.72),rgba(13,21,38,.72));
+  border:1px solid var(--line);
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;
+  overflow:hidden;
+}
+.series-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--gold),transparent);
+  opacity:.55;transition:opacity .3s;
+}
+.series-card:hover{transform:translateY(-5px);border-color:rgba(246,196,69,.4);box-shadow:0 30px 60px -30px rgba(0,0,0,.85)}
+.series-card:hover::before{opacity:1}
+.series-top{display:flex;justify-content:space-between;align-items:center}
+.series-no{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;color:var(--gold)}
+.series-count{font-family:var(--font-mono);font-size:.72rem;color:var(--muted-2);letter-spacing:.04em}
+.series-card h3{font-size:1.38rem;font-weight:800;letter-spacing:-0.03em;line-height:1.3;margin-top:2px}
+.series-period{font-family:var(--font-mono);font-size:.78rem;color:var(--emerald);letter-spacing:.02em}
+.series-card p{font-size:.93rem;color:var(--muted);line-height:1.72}
+.series-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+.series-chips span{font-size:.72rem;color:#c0cbdd;background:rgba(7,12,24,.45);border:1px solid var(--line);padding:.28rem .6rem;border-radius:999px}
+
+/* ---------- Episodes ---------- */
+.next-up{
+  display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+  padding:20px 26px;border-radius:var(--radius-md);
+  border:1px solid rgba(61,220,151,.32);
+  background:linear-gradient(90deg,rgba(61,220,151,.12),rgba(13,21,38,.35) 60%,rgba(13,21,38,.2));
+  margin-bottom:26px;
+}
+.next-up .next-label{display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;color:var(--emerald);flex:none}
+.next-up .live-dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(61,220,151,.16);animation:pulse 2.2s ease-in-out infinite}
+.next-up .next-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.next-up .ep{font-family:var(--font-mono);font-size:.86rem;color:var(--gold);letter-spacing:.05em}
+.next-up strong{font-size:1.08rem;font-weight:800;letter-spacing:-0.02em}
+.next-up .when{margin-left:auto;font-family:var(--font-mono);font-size:.82rem;color:var(--muted);white-space:nowrap}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{
+  all:unset;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:.85rem;font-weight:700;color:var(--muted);
+  padding:.56rem 1rem;border-radius:999px;border:1px solid var(--line);
+  background:rgba(13,21,38,.5);
+  transition:color .2s,border-color .2s,background .2s;
+}
+.tab:hover{color:var(--cream);border-color:var(--line-strong)}
+.tab .cnt{font-family:var(--font-mono);font-size:.7rem;color:var(--muted-2)}
+.tab.is-active{color:#1b1404;background:linear-gradient(180deg,#ffd866,#f3ba25);border-color:transparent}
+.tab.is-active .cnt{color:rgba(27,20,4,.7)}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.ep-list{border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;background:rgba(9,15,29,.55)}
+.ep-row{
+  display:grid;grid-template-columns:96px 112px minmax(0,1fr) auto;align-items:center;gap:18px;
+  padding:20px 26px;border-bottom:1px solid var(--line);
+  transition:background .25s,box-shadow .25s;
+  position:relative;
+}
+.ep-row:last-child{border-bottom:0}
+.ep-row:hover{background:rgba(245,241,230,.035);box-shadow:inset 3px 0 0 var(--gold)}
+.ep-row[hidden]{display:none}
+.ep-no{font-family:var(--font-mono);font-size:1.02rem;font-weight:700;color:var(--gold);letter-spacing:.02em}
+.ep-no small{display:block;font-family:var(--font-sans);font-size:.7rem;font-weight:600;color:var(--muted-2);letter-spacing:0;margin-top:2px}
+.ep-date{font-family:var(--font-mono);font-size:.8rem;color:var(--muted-2);letter-spacing:.02em}
+.ep-main h3{font-size:1.06rem;font-weight:750;letter-spacing:-0.02em;line-height:1.4;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ep-main p{font-size:.87rem;color:var(--muted);line-height:1.6;margin-top:3px}
+.ep-badge{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;font-weight:700;color:#06170f;background:var(--emerald);padding:.2rem .45rem;border-radius:6px}
+.ep-cat{font-size:.74rem;font-weight:600;color:#c7d1e2;padding:.32rem .68rem;border-radius:999px;border:1px solid var(--line-strong);white-space:nowrap}
+.ep-row[data-cat="hit"] .ep-cat{border-color:rgba(246,196,69,.35);color:var(--gold)}
+.ep-row[data-cat="pit"] .ep-cat{border-color:rgba(61,220,151,.35);color:var(--emerald)}
+.ep-row[data-cat="run"] .ep-cat{border-color:rgba(232,83,107,.38);color:#f28a9b}
+.ep-empty{padding:28px 26px;color:var(--muted);font-size:.9rem;display:none}
+.ep-list.is-empty .ep-empty{display:block}
+
+/* ---------- Schedule ---------- */
+.sched-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}
+.sched-card{
+  display:flex;flex-direction:column;gap:12px;
+  padding:32px 30px;border-radius:var(--radius-lg);
+  background:linear-gradient(180deg,rgba(23,38,63,.72),rgba(13,21,38,.72));
+  border:1px solid var(--line);
+  position:relative;overflow:hidden;
+}
+.sched-card::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(246,196,69,.14),transparent 68%);pointer-events:none}
+.sched-card.is-season::after{background:radial-gradient(circle,rgba(61,220,151,.14),transparent 68%)}
+.sched-label{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;color:var(--gold)}
+.sched-card.is-season .sched-label{color:var(--emerald)}
+.sched-time{display:flex;align-items:baseline;gap:10px;font-family:var(--font-mono);font-size:clamp(2.6rem,5vw,3.6rem);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--cream);margin-top:6px}
+.sched-time span{font-family:var(--font-sans);font-size:.95rem;font-weight:700;color:var(--muted);letter-spacing:0}
+.sched-card h3{font-size:1.3rem;font-weight:800;letter-spacing:-0.03em}
+.sched-card > p{font-size:.94rem;color:var(--muted);line-height:1.75}
+.sched-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
+.sched-tags span{font-size:.73rem;color:#c0cbdd;background:rgba(7,12,24,.45);border:1px solid var(--line);padding:.28rem .6rem;border-radius:999px}
+.sched-tags span b{color:var(--gold);font-family:var(--font-mono);font-weight:600;margin-left:3px}
+
+.clock-slots{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.clock-slot{display:flex;gap:18px;align-items:center;padding:16px 18px;border-radius:14px;background:rgba(7,12,24,.42);border:1px solid var(--line)}
+.clock-time{font-family:var(--font-mono);font-size:1.5rem;font-weight:700;color:var(--gold);letter-spacing:-0.02em;flex:none;width:92px}
+.clock-slot:last-child .clock-time{color:var(--emerald)}
+.clock-slot strong{display:block;font-size:1rem;font-weight:750;letter-spacing:-0.02em}
+.clock-slot span.note{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
+.daybar{position:relative;height:34px;margin-top:18px}
+.daybar .rail{position:absolute;left:0;right:0;top:16px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(245,241,230,.08),rgba(245,241,230,.22),rgba(245,241,230,.08))}
+.daybar .mark{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--font-mono);font-size:.68rem;color:var(--muted)}
+.daybar .mark i{display:block;width:10px;height:10px;border-radius:50%;background:var(--navy-900);border:2px solid currentColor;margin-top:11px;box-shadow:0 0 0 4px rgba(246,196,69,.12)}
+.daybar .mark.m8{left:33.33%;color:var(--gold)}
+.daybar .mark.m18{left:75%;color:var(--emerald)}
+.daybar .mark.m8 i{box-shadow:0 0 0 4px rgba(246,196,69,.14)}
+.daybar .mark.m18 i{box-shadow:0 0 0 4px rgba(61,220,151,.14)}
+.daybar .mark b{order:-1;font-weight:600}
+.daybar .edge{position:absolute;top:11px;font-family:var(--font-mono);font-size:.64rem;color:var(--muted-2)}
+.daybar .edge.e0{left:0}
+.daybar .edge.e24{right:0}
+
+.sched-note{display:flex;align-items:flex-start;gap:10px;margin-top:22px;font-size:.86rem;color:var(--muted);line-height:1.7}
+.sched-note svg{width:16px;height:16px;color:var(--gold);flex:none;margin-top:3px}
+
+/* ---------- Principles ---------- */
+.principles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.principle{
+  position:relative;padding:30px 26px 26px;border-radius:var(--radius-md);
+  background:linear-gradient(180deg,rgba(23,38,63,.55),rgba(11,19,36,.55));
+  border:1px solid var(--line);overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s;
+}
+.principle:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+.principle .pr-no{
+  position:absolute;right:18px;top:8px;
+  font-family:var(--font-mono);font-size:4.4rem;font-weight:700;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(245,241,230,.12);
+  letter-spacing:-0.04em;pointer-events:none;
+}
+.principle h3{position:relative;font-size:1.12rem;font-weight:800;letter-spacing:-0.025em;line-height:1.45;max-width:80%}
+.principle p{position:relative;font-size:.9rem;color:var(--muted);line-height:1.75;margin-top:10px}
+.principle .pr-tag{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;color:var(--gold)}
+.principle .pr-tag::before{content:"";width:16px;height:1px;background:var(--gold)}
+
+/* ---------- Connect ---------- */
+.connect{padding:0 0 clamp(64px,8vw,104px)}
+.connect-panel{
+  position:relative;overflow:hidden;
+  border-radius:32px;padding:clamp(44px,6vw,76px) clamp(24px,5vw,64px);
+  border:1px solid rgba(246,196,69,.28);
+  background:
+    radial-gradient(90% 120% at 12% 0%,rgba(246,196,69,.16),transparent 55%),
+    radial-gradient(80% 110% at 92% 100%,rgba(61,220,151,.14),transparent 55%),
+    linear-gradient(160deg,#15263f 0%,#0d1729 55%,#0a1322 100%);
+  text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+}
+.connect-panel::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+  background:repeating-linear-gradient(115deg,rgba(245,241,230,.03) 0 1px,transparent 1px 110px);
+}
+.connect-panel > *{position:relative}
+.connect-panel .eyebrow{justify-content:center}
+.connect-panel h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:850;letter-spacing:-0.045em;line-height:1.15}
+.connect-panel p{color:var(--muted);font-size:1rem;line-height:1.8;max-width:560px}
+.connect-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px}
+.btn-dark{background:rgba(7,12,24,.6);border:1px solid var(--line-strong);color:var(--cream)}
+.btn-dark:hover{border-color:rgba(246,196,69,.55);background:rgba(246,196,69,.08);transform:translateY(-2px)}
+.connect-note{font-size:.8rem;color:var(--muted-2);margin-top:4px}
+
+/* ---------- Footer ---------- */
+.site-footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(7,12,24,.55)}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px;justify-content:space-between}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(246,196,69,.5)}
+.footer-brand strong{display:block;font-size:1rem;font-weight:800;letter-spacing:-0.02em}
+.footer-brand span{display:block;font-size:.78rem;color:var(--muted-2)}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.84rem;color:var(--muted)}
+.footer-links a:hover{color:var(--gold)}
+.footer-legal{width:100%;font-size:.76rem;color:var(--muted-2);line-height:1.7;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;z-index:300;
+  transform:translate(-50%,24px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:9px;
+  background:rgba(10,17,32,.96);color:var(--cream);
+  border:1px solid rgba(246,196,69,.45);
+  box-shadow:0 24px 60px -18px rgba(0,0,0,.9);
+  padding:.85rem 1.15rem;border-radius:999px;font-size:.88rem;font-weight:600;
+  max-width:calc(100vw - 32px);text-align:center;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+.toast::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .series-grid,.principles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-grid{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:40px}
+}
+@media (max-width:900px){
+  .hero{min-height:0}
+  .hero::before{display:none}
+  .hero-art{
+    position:relative;inset:auto;z-index:0;
+    height:clamp(150px,30vw,240px);
+    background:
+      linear-gradient(180deg,rgba(11,19,36,0) 0%,rgba(11,19,36,.12) 55%,rgba(11,19,36,.92) 100%),
+      url("assets/banner.webp") 50% 52% / auto 150% no-repeat,
+      var(--navy-900);
+  }
+  .hero-inner{padding:28px 0 38px;align-items:flex-start;min-height:0}
+  .hero-copy{width:100%;margin-left:0;gap:16px}
+  .about-grid{grid-template-columns:1fr;gap:44px}
+  .flip-wrap{order:-1}
+  .sched-grid{grid-template-columns:1fr}
+  .nav{display:none}
+  .header-inner .btn{margin-left:auto}
+  .brand-sub{display:none}
+}
+@media (max-width:640px){
+  :root{--header-h:60px}
+  .container{width:min(1200px,100% - 36px)}
+  .hero h1{font-size:clamp(2.3rem,10.4vw,3rem)}
+  .hero-stats{gap:14px 0}
+  .hero-stats > div{padding:0 18px}
+  .hero-stats dd{font-size:1.25rem}
+  .hero-brand img{width:44px;height:44px}
+  .hero-cta .btn{flex:1 1 auto}
+  .section{padding:64px 0}
+  .sec-head{margin-bottom:34px}
+  .series-grid,.principles-grid{grid-template-columns:1fr}
+  .flip-btn{width:min(340px,100%)}
+  .face-front,.face-back{padding:22px 22px 18px}
+  .card-logo{margin:16px auto 10px}
+  .card-logo,.card-logo img{width:104px;height:104px}
+  .card-name{font-size:1.75rem}
+  .card-chips{margin-top:14px}
+  .card-stats{padding-top:14px}
+  .card-stats b{font-size:1rem}
+  .card-hint{margin-top:12px;padding-top:12px}
+  .next-up{padding:18px 18px;gap:10px 16px}
+  .next-up .when{margin-left:0;width:100%}
+  .ep-row{grid-template-columns:auto minmax(0,1fr);gap:6px 14px;padding:18px 18px}
+  .ep-no{grid-column:1;grid-row:1}
+  .ep-date{grid-column:2;grid-row:1;text-align:right}
+  .ep-main{grid-column:1 / -1;grid-row:2}
+  .ep-cat{grid-column:1 / -1;grid-row:3;justify-self:start}
+  .clock-slot{flex-direction:column;align-items:flex-start;gap:6px}
+  .clock-time{width:auto;font-size:1.35rem}
+  .sched-card{padding:26px 22px}
+  .connect-panel{border-radius:24px}
+  .connect-actions .btn{width:100%}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+}
+@media (hover:none){
+  .flip-note{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  [data-reveal]{opacity:1;transform:none}
+  .ticker-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="잠깐야구 맨 위로">
+      <img src="assets/logo.webp" alt="잠깐야구 로고" width="34" height="34">
+      <span class="brand-name">잠깐야구</span>
+      <span class="brand-sub">KBO BRIEF</span>
+    </a>
+    <nav class="nav" aria-label="섹션 이동">
+      <a href="#about">소개</a>
+      <a href="#series">시리즈</a>
+      <a href="#episodes">에피소드</a>
+      <a href="#schedule">편성</a>
+      <a href="#principles">원칙</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" href="#connect" data-link="youtube">구독하기</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero" aria-label="채널 소개">
+    <div class="hero-art" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> KBO DATA SHORTS <span class="sep">/</span> 비시즌 연재 중</p>
+
+        <div class="hero-brand">
+          <img src="assets/logo.webp" alt="잠깐야구 로고 배지" width="52" height="52">
+          <div>
+            <strong>잠깐야구</strong>
+            <span>NUMBERS · STORY · SHORTS</span>
+          </div>
+        </div>
+
+        <h1>출퇴근길<br><em>잠깐</em> 보는<br>KBO 브리핑</h1>
+
+        <p class="hero-lead">
+          경기 영상도, 하이라이트도 아닙니다.<br>
+          <strong>KBO 공식 기록</strong>만 교차 확인해 10개 구단을 같은 기준으로 줄 세우는
+          야구 데이터 브리핑. 출근길엔 어제의 기록을, 퇴근길엔 오늘의 경기를.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#connect" data-link="youtube" data-pending-label="유튜브에서 보기">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z"/></svg>
+            유튜브에서 보기
+            <span class="pill" data-pending-badge>준비 중</span>
+          </a>
+          <a class="btn btn-ghost" href="#episodes">에피소드 보기 <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <dl class="hero-stats">
+          <div><dt>비시즌 편성</dt><dd class="gold">81<small>편</small></dd></div>
+          <div><dt>같은 기준으로</dt><dd>10<small>개 구단</small></dd></div>
+          <div><dt>매일 공개</dt><dd class="emerald">18:00</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="ticker" aria-label="채널 키워드">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span><em>01</em>KBO 공식 기록 교차 확인</span>
+          <span><em>02</em>10개 구단 균형 데이터</span>
+          <span><em>03</em>출근길 리뷰</span>
+          <span><em>04</em>퇴근길 프리뷰</span>
+          <span><em>05</em>비시즌 시리즈 연재 중</span>
+          <span><em>06</em>경기 영상·선수 사진·구단 로고 미사용</span>
+          <span><em>07</em>매 편 끝 댓글 질문</span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span><em>01</em>KBO 공식 기록 교차 확인</span>
+          <span><em>02</em>10개 구단 균형 데이터</span>
+          <span><em>03</em>출근길 리뷰</span>
+          <span><em>04</em>퇴근길 프리뷰</span>
+          <span><em>05</em>비시즌 시리즈 연재 중</span>
+          <span><em>06</em>경기 영상·선수 사진·구단 로고 미사용</span>
+          <span><em>07</em>매 편 끝 댓글 질문</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT / FLIP CARD ================= -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <div class="about-copy">
+        <p class="sec-eyebrow" data-reveal><span class="no">01</span> ABOUT</p>
+        <h2 id="about-title" style="font-size:clamp(1.9rem,3.3vw,2.9rem);line-height:1.2;letter-spacing:-0.04em;font-weight:850" data-reveal>숫자로 야구를<br>다시 읽습니다</h2>
+        <p data-reveal data-delay="1">
+          홈런·타점·OPS부터 도루, 마무리, 출루, 수비까지.
+          <strong>잠깐야구</strong>는 눈에 잘 띄지 않던 기록을 10개 구단 같은 기준으로 나란히 놓고
+          <strong>“그래서 어느 팀이 나은가”</strong>를 한눈에 보여 줍니다.
+        </p>
+        <p data-reveal data-delay="2">
+          경기 하이라이트를 다시 보여 주는 대신, 공식 기록표를 직접 교차 확인해
+          구단별 순위와 반전 포인트를 정리합니다.
+          시즌이 열리면 출근길엔 전날 경기 리뷰를, 퇴근길엔 오늘 경기 프리뷰를 전합니다.
+        </p>
+        <ul class="about-facts" data-reveal data-delay="3">
+          <li>
+            <span class="fact-k">FORMAT</span>
+            <span class="fact-v">유튜브 쇼츠 · 인스타그램 릴스<small>같은 날 18:00, 두 곳에 함께 공개</small></span>
+          </li>
+          <li>
+            <span class="fact-k">PERIOD</span>
+            <span class="fact-v">비시즌 81편 + 개막 후 하루 두 번<small>2026.12.29 ~ 2027.03.19 비시즌 시리즈</small></span>
+          </li>
+          <li>
+            <span class="fact-k">SOURCE</span>
+            <span class="fact-v">KBO 공식 기록실<small>모든 수치 교차 확인 · 영상 내 출처 표기</small></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="flip-wrap" data-reveal data-delay="1">
+        <button class="flip-btn" id="flipCard" type="button" aria-pressed="false" aria-label="잠깐야구 채널 카드 뒤집기 — 제작 원칙 보기">
+          <span class="flip-inner">
+            <span class="face face-front">
+              <span class="card-top"><span>KBO DATA SHORTS</span><span class="dim">CARD NO. 01</span></span>
+              <span class="card-logo"><img src="assets/logo.webp" alt="" width="132" height="132"></span>
+              <span class="card-name">잠깐야구</span>
+              <span class="card-tagline">출퇴근길 잠깐 보는 KBO 브리핑</span>
+              <span class="card-chips">
+                <span>비시즌 · 데이터 성적표</span>
+                <span>개막 후 · 출근 리뷰 / 퇴근 프리뷰</span>
+              </span>
+              <span class="card-stats">
+                <span><b class="gold">81</b><i>비시즌 편성</i></span>
+                <span><b>10</b><i>개 구단</i></span>
+                <span><b class="emerald">6</b><i>시리즈</i></span>
+              </span>
+              <span class="card-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+                카드를 누르면 제작 원칙이 보여요
+              </span>
+            </span>
+            <span class="face face-back">
+              <span class="back-head">
+                <span>OUR RULES · 잠깐야구</span>
+                <strong>제작 원칙</strong>
+              </span>
+              <span class="back-list">
+                <span class="back-item">
+                  <span class="n">01</span>
+                  <span class="txt"><strong>공식 기록 교차 확인 · 출처 표기</strong><small>모든 수치는 KBO 공식 기록으로 다시 확인합니다.</small></span>
+                </span>
+                <span class="back-item">
+                  <span class="n">02</span>
+                  <span class="txt"><strong>10개 구단 균형 소재</strong><small>첫 편은 전 구단, 특정 구단 단독 편은 30% 이내.</small></span>
+                </span>
+                <span class="back-item">
+                  <span class="n">03</span>
+                  <span class="txt"><strong>경기 영상·선수 사진·구단 로고 미사용</strong><small>그래픽·타이포·자체 배경만으로 만듭니다.</small></span>
+                </span>
+                <span class="back-item">
+                  <span class="n">04</span>
+                  <span class="txt"><strong>시간 틀에 갇히지 않는 데이터 브리핑</strong><small>이야기에 필요한 만큼만, 끝에는 늘 질문 하나.</small></span>
+                </span>
+              </span>
+              <span class="card-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+                다시 누르면 앞면으로 돌아와요
+              </span>
+            </span>
+          </span>
+        </button>
+        <p class="flip-note"><kbd>클릭</kbd> 또는 <kbd>Enter</kbd> 로 카드 뒤집기</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERIES ================= -->
+  <section class="section section-alt" id="series" aria-labelledby="series-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow" data-reveal><span class="no">02</span> SERIES</p>
+        <h2 id="series-title" data-reveal>무엇을 다루나요</h2>
+        <p data-reveal data-delay="1">비시즌 81편은 <strong>6개 시리즈</strong>로 이어집니다. 성적표에서 시작해 기록 해설, 구단 프리뷰, 개막 특집까지 매일 한 편씩.</p>
+      </div>
+
+      <div class="series-grid">
+        <article class="series-card" data-reveal>
+          <div class="series-top"><span class="series-no">SERIES 01</span><span class="series-count">EP.01–11 · 11편</span></div>
+          <h3>기존 기획</h3>
+          <div class="series-period">2026.12.29 – 2027.01.08</div>
+          <p>지난 시즌 기록표를 같은 기준으로 줄 세웁니다. 우리 팀에서 가장 잘한 선수는 누구였을까요.</p>
+          <div class="series-chips"><span>해결사 타자</span><span>도루 성적표</span><span>수호신</span><span>출루머신</span><span>에이스</span><span>안방마님</span></div>
+        </article>
+
+        <article class="series-card" data-reveal data-delay="1">
+          <div class="series-top"><span class="series-no">SERIES 02</span><span class="series-count">EP.12–34 · 23편</span></div>
+          <h3>시즌 심층</h3>
+          <div class="series-period">2027.01.09 – 01.31</div>
+          <p>기록표 뒤에 숨은 장면을 파고듭니다. 득점권, 잔루, 불펜, 기대 승률까지 깊게.</p>
+          <div class="series-chips"><span>득점권 타율</span><span>잔루</span><span>병살타</span><span>철벽 수비</span><span>불펜</span><span>기대 승률</span></div>
+        </article>
+
+        <article class="series-card" data-reveal data-delay="2">
+          <div class="series-top"><span class="series-no">SERIES 03</span><span class="series-count">EP.35–48 · 14편</span></div>
+          <h3>선수·구단 비교</h3>
+          <div class="series-period">2027.02.01 – 02.14</div>
+          <p>같은 기록도 다른 각도에서 보면 다르게 읽힙니다. 성장한 선수, 가려진 선수, 베테랑과 유망주.</p>
+          <div class="series-chips"><span>성장 타자</span><span>선구안</span><span>제구력</span><span>베테랑</span><span>유망주</span><span>최근 5년</span></div>
+        </article>
+
+        <article class="series-card" data-reveal data-delay="3">
+          <div class="series-top"><span class="series-no">SERIES 04</span><span class="series-count">EP.49–62 · 14편</span></div>
+          <h3>기록 해설·이슈</h3>
+          <div class="series-period">2027.02.15 – 02.28</div>
+          <p>숫자의 함정과 진짜 의미를 풀어냅니다. WAR는 왜 5.0이 대단한지, 세이브는 정말 실력일까.</p>
+          <div class="series-chips"><span>WAR</span><span>OPS</span><span>WHIP</span><span>QS</span><span>도루 손익분기</span><span>FA 가성비</span></div>
+        </article>
+
+        <article class="series-card" data-reveal data-delay="4">
+          <div class="series-top"><span class="series-no">SERIES 05</span><span class="series-count">EP.63–72 · 10편</span></div>
+          <h3>구단 프리뷰</h3>
+          <div class="series-period">2027.03.01 – 03.10</div>
+          <p>2027시즌 10개 구단을 한 구단씩 전망합니다. 전력 변화, 핵심 선수, 순위 상승 조건.</p>
+          <div class="series-chips"><span>삼성</span><span>KT</span><span>LG</span><span>KIA</span><span>NC</span><span>SSG</span><span>두산</span><span>한화</span><span>키움</span><span>롯데</span></div>
+        </article>
+
+        <article class="series-card" data-reveal data-delay="5">
+          <div class="series-top"><span class="series-no">SERIES 06</span><span class="series-count">EP.73–81 · 9편</span></div>
+          <h3>개막 특집</h3>
+          <div class="series-period">2027.03.11 – 03.19</div>
+          <p>개막 직전, 데이터로 그린 2027시즌 예상도. 시범경기부터 예상 순위, 개막전 프리뷰까지.</p>
+          <div class="series-chips"><span>시범경기</span><span>최강 타선</span><span>선발진</span><span>불펜</span><span>홈런왕 후보</span><span>예상 순위</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EPISODES ================= -->
+  <section class="section" id="episodes" aria-labelledby="episodes-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow" data-reveal><span class="no">03</span> EPISODES</p>
+        <h2 id="episodes-title" data-reveal>지금까지의 잠깐야구</h2>
+        <p data-reveal data-delay="1">비시즌 편성표 기준 <strong>EP.01–EP.11</strong>. 2026.12.29부터 매일 오후 6시, 한 편씩 공개됩니다.</p>
+      </div>
+
+      <div class="next-up" data-reveal>
+        <span class="next-label"><span class="live-dot" aria-hidden="true"></span> NEXT UP</span>
+        <span class="next-title">
+          <span class="ep">EP.11</span>
+          <strong>팀별 혜자 선수 — 우리 팀 최고 혜자 선수는?</strong>
+        </span>
+        <span class="when">2027.01.08 18:00 KST</span>
+      </div>
+
+      <div class="tabs" role="group" aria-label="에피소드 분류 필터" data-reveal>
+        <button class="tab is-active" type="button" aria-pressed="true" data-filter="all">전체 <span class="cnt" data-count="all">11</span></button>
+        <button class="tab" type="button" aria-pressed="false" data-filter="hit">타격 <span class="cnt" data-count="hit">3</span></button>
+        <button class="tab" type="button" aria-pressed="false" data-filter="pit">투수 <span class="cnt" data-count="pit">4</span></button>
+        <button class="tab" type="button" aria-pressed="false" data-filter="run">주루·수비 <span class="cnt" data-count="run">2</span></button>
+        <button class="tab" type="button" aria-pressed="false" data-filter="team">팀·가치 <span class="cnt" data-count="team">2</span></button>
+      </div>
+
+      <div class="ep-list" id="epList" data-reveal data-delay="1">
+        <article class="ep-row" data-cat="hit">
+          <div class="ep-no">EP.01<small>2026</small></div>
+          <div class="ep-date">12.29 18:00</div>
+          <div class="ep-main">
+            <h3>우리 팀 해결사 타자 순위</h3>
+            <p>홈런·타점·OPS 종합 순위와 반전 — 팀 내 홈런 1위 타자를 10위부터 1위까지.</p>
+          </div>
+          <span class="ep-cat">타격</span>
+        </article>
+
+        <article class="ep-row" data-cat="team">
+          <div class="ep-no">EP.02<small>2026</small></div>
+          <div class="ep-date">12.30 18:00</div>
+          <div class="ep-main">
+            <h3>아시아쿼터 결산</h3>
+            <p>재계약률 40% vs 80% — 아시아쿼터 선수들의 시즌을 숫자로 정리합니다.</p>
+          </div>
+          <span class="ep-cat">팀·가치</span>
+        </article>
+
+        <article class="ep-row" data-cat="run">
+          <div class="ep-no">EP.03<small>2026</small></div>
+          <div class="ep-date">12.31 18:00</div>
+          <div class="ep-main">
+            <h3>우리 팀 도루 성적표 TOP 10</h3>
+            <p>154도루 NC 성공률 8위·효율 9위, 두산 1위 — 많이 뛰고도 손해 본 팀은?</p>
+          </div>
+          <span class="ep-cat">주루·수비</span>
+        </article>
+
+        <article class="ep-row" data-cat="pit">
+          <div class="ep-no">EP.04<small>2027</small></div>
+          <div class="ep-date">01.01 18:00</div>
+          <div class="ep-main">
+            <h3>우리 팀 수호신 TOP 10</h3>
+            <p>35세이브 김재윤 3위 · 조병현 2위 · 박영현 1위 — 10개 구단 마무리 성적표.</p>
+          </div>
+          <span class="ep-cat">투수</span>
+        </article>
+
+        <article class="ep-row" data-cat="hit">
+          <div class="ep-no">EP.05<small>2027</small></div>
+          <div class="ep-date">01.02 18:00</div>
+          <div class="ep-main">
+            <h3>안타·타율·출루율 성적표</h3>
+            <p>우리 팀 출루머신 TOP 10 — 안타왕 레이예스, 구자욱을 제친 최원준.</p>
+          </div>
+          <span class="ep-cat">타격</span>
+        </article>
+
+        <article class="ep-row" data-cat="pit">
+          <div class="ep-no">EP.06<small>2027</small></div>
+          <div class="ep-date">01.03 18:00</div>
+          <div class="ep-main">
+            <h3>에이스 성적표</h3>
+            <p>우리 팀 마운드 지배자 — 15승 임찬규보다 톨허스트, 곽빈 100점, 규정이닝 충족자 없는 2개 구단.</p>
+          </div>
+          <span class="ep-cat">투수</span>
+        </article>
+
+        <article class="ep-row" data-cat="run">
+          <div class="ep-no">EP.07<small>2027</small></div>
+          <div class="ep-date">01.04 18:00</div>
+          <div class="ep-main">
+            <h3>우리 팀 안방마님 TOP 10</h3>
+            <p>OPS 1위 한준수 10위? 허인서와 .001 차이 — 공수 각 50% 종합.</p>
+          </div>
+          <span class="ep-cat">주루·수비</span>
+        </article>
+
+        <article class="ep-row" data-cat="pit">
+          <div class="ep-no">EP.08<small>2027</small></div>
+          <div class="ep-date">01.05 18:00</div>
+          <div class="ep-main">
+            <h3>탈삼진·볼넷·이닝 성적표</h3>
+            <p>가장 효율적인 투수 — 삼진과 볼넷, 이닝을 함께 봅니다.</p>
+          </div>
+          <span class="ep-cat">투수</span>
+        </article>
+
+        <article class="ep-row" data-cat="hit">
+          <div class="ep-no">EP.09<small>2027</small></div>
+          <div class="ep-date">01.06 18:00</div>
+          <div class="ep-main">
+            <h3>외국인 타자 성적표</h3>
+            <p>구단별 외국인 타자 영입 성과를 한자리에.</p>
+          </div>
+          <span class="ep-cat">타격</span>
+        </article>
+
+        <article class="ep-row" data-cat="pit">
+          <div class="ep-no">EP.10<small>2027</small></div>
+          <div class="ep-date">01.07 18:00</div>
+          <div class="ep-main">
+            <h3>외국인 투수 성적표</h3>
+            <p>구단별 외국인 투수 영입 성과 — 우리 팀 외인 방패 TOP 10.</p>
+          </div>
+          <span class="ep-cat">투수</span>
+        </article>
+
+        <article class="ep-row" data-cat="team">
+          <div class="ep-no">EP.11<small>2027</small></div>
+          <div class="ep-date">01.08 18:00</div>
+          <div class="ep-main">
+            <h3>팀별 혜자 선수 <span class="ep-badge">NEXT</span></h3>
+            <p>연봉 대비 WAR — 우리 팀 최고 혜자 선수는?</p>
+          </div>
+          <span class="ep-cat">팀·가치</span>
+        </article>
+
+        <p class="ep-empty">이 분류의 에피소드는 아직 없어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCHEDULE ================= -->
+  <section class="section section-alt" id="schedule" aria-labelledby="schedule-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow" data-reveal><span class="no">04</span> ROUTINE</p>
+        <h2 id="schedule-title" data-reveal>발행 루틴</h2>
+        <p data-reveal data-delay="1">비시즌엔 매일 저녁 한 편, 개막 후엔 <strong>하루 두 번</strong> 출퇴근 시간에 맞춰 올라옵니다.</p>
+      </div>
+
+      <div class="sched-grid">
+        <article class="sched-card" data-reveal>
+          <span class="sched-label">PRESEASON · 개막 전</span>
+          <div class="sched-time">18:00 <span>매일</span></div>
+          <h3>비시즌 81편 연재</h3>
+          <p>EP.01(2026.12.29)부터 EP.81(2027.03.19)까지, 매일 오후 6시에 한 편씩 공개됩니다.</p>
+          <div class="sched-tags">
+            <span>기존 기획 <b>11</b></span>
+            <span>시즌 심층 <b>23</b></span>
+            <span>선수·구단 비교 <b>14</b></span>
+            <span>기록 해설·이슈 <b>14</b></span>
+            <span>구단 프리뷰 <b>10</b></span>
+            <span>개막 특집 <b>9</b></span>
+          </div>
+        </article>
+
+        <article class="sched-card is-season" data-reveal data-delay="1">
+          <span class="sched-label">IN SEASON · 개막 후</span>
+          <h3>출근길 리뷰, 퇴근길 프리뷰</h3>
+          <div class="clock-slots">
+            <div class="clock-slot">
+              <span class="clock-time">08:00</span>
+              <div>
+                <strong>전날 경기 리뷰</strong>
+                <span class="note">화요일은 한 주 예정 경기 프리뷰로 대신합니다.</span>
+              </div>
+            </div>
+            <div class="clock-slot">
+              <span class="clock-time">18:00</span>
+              <div>
+                <strong>오늘 경기 프리뷰</strong>
+                <span class="note">월요일은 지난 한 주 리뷰 &amp; 어워드.</span>
+              </div>
+            </div>
+          </div>
+          <div class="daybar" aria-hidden="true">
+            <span class="rail"></span>
+            <span class="edge e0">00</span>
+            <span class="edge e24">24</span>
+            <span class="mark m8"><b>08:00</b><i></i></span>
+            <span class="mark m18"><b>18:00</b><i></i></span>
+          </div>
+        </article>
+      </div>
+
+      <p class="sched-note" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        모든 편은 같은 날 18:00, 유튜브 쇼츠와 인스타그램 릴스에 함께 공개됩니다. 편성일은 변경될 수 있어요.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= PRINCIPLES ================= -->
+  <section class="section" id="principles" aria-labelledby="principles-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow" data-reveal><span class="no">05</span> PRINCIPLES</p>
+        <h2 id="principles-title" data-reveal>지키는 것들</h2>
+        <p data-reveal data-delay="1">숫자를 다루는 채널답게, 만드는 방식도 규칙으로 정해 두었습니다.</p>
+      </div>
+
+      <div class="principles-grid">
+        <article class="principle" data-reveal>
+          <span class="pr-no">01</span>
+          <h3>공식 기록 교차 확인과 출처 표기</h3>
+          <p>모든 수치는 KBO 공식 기록으로 교차 확인하고, 영상 안에 출처를 표기합니다.</p>
+          <span class="pr-tag">SOURCE</span>
+        </article>
+        <article class="principle" data-reveal data-delay="1">
+          <span class="pr-no">02</span>
+          <h3>10개 구단 균형 소재</h3>
+          <p>첫 편은 전 구단 소재로 시작하고, 특정 구단 단독 편은 전체의 30% 이내로 다룹니다.</p>
+          <span class="pr-tag">BALANCE</span>
+        </article>
+        <article class="principle" data-reveal data-delay="2">
+          <span class="pr-no">03</span>
+          <h3>경기 영상·선수 사진·구단 로고 미사용</h3>
+          <p>그래픽·타이포·자체 배경만으로 만듭니다. 기록이 주인공이고, 남의 화면을 빌리지 않습니다.</p>
+          <span class="pr-tag">ORIGINAL</span>
+        </article>
+        <article class="principle" data-reveal data-delay="3">
+          <span class="pr-no">04</span>
+          <h3>시간 틀에 갇히지 않는 브리핑</h3>
+          <p>정해진 길이에 맞추지 않습니다. 이야기에 필요한 만큼만, 담을 것은 다 담습니다.</p>
+          <span class="pr-tag">NO LIMIT</span>
+        </article>
+        <article class="principle" data-reveal data-delay="4">
+          <span class="pr-no">05</span>
+          <h3>첫 3초에 핵심 수치 한 줄</h3>
+          <p>제목부터 <span class="mono" style="font-size:.86em;color:#d9e2f0">시리즈명 | 핵심 수치 + 질문</span> 형식. 스크롤을 멈추게 하는 한 줄을 먼저 보여 줍니다.</p>
+          <span class="pr-tag">HOOK</span>
+        </article>
+        <article class="principle" data-reveal data-delay="5">
+          <span class="pr-no">06</span>
+          <h3>매 편 끝, 댓글 질문 하나</h3>
+          <p>“여러분의 선택은?” 다음 편으로 이어지는 질문을 던지고, 고정 댓글로 대화를 이어 갑니다.</p>
+          <span class="pr-tag">QUESTION</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONNECT ================= -->
+  <section class="connect" id="connect" aria-labelledby="connect-title">
+    <div class="container">
+      <div class="connect-panel" data-reveal>
+        <p class="eyebrow">CONNECT</p>
+        <h2 id="connect-title">출퇴근길에 잠깐,<br>만나요</h2>
+        <p>유튜브 쇼츠와 인스타그램 릴스에 같은 시간 공개됩니다.</p>
+        <div class="connect-actions">
+          <a class="btn btn-gold" href="#" data-link="youtube" data-pending-label="유튜브에서 보기">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z"/></svg>
+            유튜브에서 보기 <span class="pill" data-pending-badge>준비 중</span>
+          </a>
+          <a class="btn btn-dark" href="#" data-link="instagram" data-pending-label="인스타그램에서 보기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            인스타그램에서 보기 <span class="pill" data-pending-badge>준비 중</span>
+          </a>
+          <button class="btn btn-dark" type="button" data-copy="email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            문의 이메일 복사 <span class="pill" data-pending-badge>준비 중</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/logo.webp" alt="" width="38" height="38">
+      <div>
+        <strong>잠깐야구</strong>
+        <span>출퇴근길 잠깐 보는 KBO 브리핑</span>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="바로가기">
+      <a href="#about">소개</a>
+      <a href="#series">시리즈</a>
+      <a href="#episodes">에피소드</a>
+      <a href="#schedule">편성</a>
+      <a href="#principles">원칙</a>
+      <a href="#top">맨 위로 ↑</a>
+    </nav>
+    <div class="footer-legal">
+      <span>© 2027 잠깐야구 · KBO 공식 기록 기반 자체 제작 데이터 브리핑</span>
+      <span>KBO 및 각 구단의 공식 채널이 아닙니다.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   CONFIG — 여기만 고치면 링크가 바로 살아납니다.
+   빈 문자열("")로 두면 '준비 중' 상태로 안내 문구가 나옵니다.
+   ========================================================= */
+const CONFIG = {
+  youtube:   "https://youtube.com/@jamkkan_baseball",   // 예: "https://www.youtube.com/@잠깐야구"
+  instagram: "https://www.instagram.com/jamkkan_baseball",   // 예: "https://www.instagram.com/잠깐야구"
+  email:     "shchoi220913@gmail.com"    // 예: "hello@example.com"
+};
+
+const LINK_MESSAGES = {
+  youtube:   "유튜브 링크가 연결되면 여기서 바로 열립니다.",
+  instagram: "인스타그램 링크가 연결되면 여기서 바로 열립니다.",
+  email:     "문의 이메일은 아직 준비 중이에요."
+};
+
+(function () {
+  "use strict";
+
+  /* ---------- Toast ---------- */
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-show"); }, 2800);
+  }
+
+  /* ---------- CONFIG 상태 반영 (빈 링크 = 준비 중) ---------- */
+  document.querySelectorAll("[data-link]").forEach(function (el) {
+    const key = el.getAttribute("data-link");
+    const url = (CONFIG[key] || "").trim();
+    if (url) {
+      el.setAttribute("href", url);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+      el.querySelectorAll("[data-pending-badge]").forEach(function (b) { b.remove(); });
+      el.removeAttribute("data-pending-label");
+    } else {
+      el.setAttribute("data-state", "pending");
+      el.setAttribute("href", "#connect");
+      el.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        showToast(LINK_MESSAGES[key] || "링크가 연결되면 여기서 바로 열립니다.");
+      });
+    }
+  });
+
+  /* ---------- 이메일 복사 ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    const key = btn.getAttribute("data-copy");
+    const value = (CONFIG[key] || "").trim();
+    if (value) {
+      btn.removeAttribute("data-pending-badge");
+      const badge = btn.querySelector("[data-pending-badge]");
+      if (badge) badge.remove();
+    }
+    btn.addEventListener("click", function () {
+      const v = (CONFIG[key] || "").trim();
+      if (!v) { showToast(LINK_MESSAGES[key] || "아직 준비 중이에요."); return; }
+      const done = function () { showToast("이메일 주소를 복사했어요 · " + v); };
+      const fail = function () { showToast("복사가 안 되면 직접 적어 주세요 · " + v); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(done, fail);
+      } else { fail(); }
+    });
+  });
+
+  /* ---------- Flip card ---------- */
+  const flip = document.getElementById("flipCard");
+  if (flip) {
+    flip.addEventListener("click", function () {
+      const on = flip.classList.toggle("is-flipped");
+      flip.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  /* ---------- Episode filter ---------- */
+  const tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  const rows = Array.prototype.slice.call(document.querySelectorAll(".ep-row"));
+  const list = document.getElementById("epList");
+  const empty = document.querySelector(".ep-empty");
+
+  /* 행을 추가·수정하면 필터 옆 편수도 자동으로 다시 셉니다 */
+  const counts = { all: rows.length };
+  rows.forEach(function (r) {
+    const c = r.getAttribute("data-cat");
+    counts[c] = (counts[c] || 0) + 1;
+  });
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    const k = el.getAttribute("data-count");
+    if (typeof counts[k] === "number") el.textContent = counts[k];
+  });
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      const f = tab.getAttribute("data-filter");
+      tabs.forEach(function (t) {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      let visible = 0;
+      rows.forEach(function (r) {
+        const show = f === "all" || r.getAttribute("data-cat") === f;
+        if (show) { r.removeAttribute("hidden"); visible++; }
+        else { r.setAttribute("hidden", ""); }
+      });
+      if (list) list.classList.toggle("is-empty", visible === 0);
+      if (empty) empty.style.display = visible === 0 ? "block" : "none";
+    });
+  });
+
+  /* ---------- Header scroll state + scrollspy ---------- */
+  const header = document.querySelector(".site-header");
+  const navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+  const sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+
+  function onScroll() {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
+    const probe = window.scrollY + window.innerHeight * 0.34;
+    let current = null;
+    sections.forEach(function (s) { if (s.offsetTop <= probe) current = s.id; });
+    navLinks.forEach(function (a) {
+      a.classList.toggle("is-active", current && a.getAttribute("href") === "#" + current);
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------- Reveal on scroll ---------- */
+  const reveals = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!("IntersectionObserver" in window) || reduce) {
+    reveals.forEach(function (el) { el.classList.add("is-in"); });
+  } else {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
